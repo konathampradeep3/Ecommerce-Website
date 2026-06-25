@@ -1,0 +1,85 @@
+{% extends 'index.html' %}
+{% load static %}
+
+{% block title %}
+<title>Buy Now</title>
+{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" type="text/css" href="{% static 'css/buynow.css' %}">
+{% endblock %}
+
+{% block nav_choice %}
+{% endblock %}
+
+{% block nav_search %}
+{% endblock %}
+
+{% block nav_items %}
+
+{% if product %}
+
+<div class="buy-container">
+
+    <div class="card">
+        <img src="{{ product.image }}" alt="{{ product.name }}">
+
+        <div class="details">
+            <h2>{{ product.name }}</h2>
+            <p class="price">₹{{ product.price }}</p>
+            <p>Quantity: {{ product.quantity }}</p>
+        </div>
+    </div>
+
+    <div class="address-box">
+        <h2>Delivery Address</h2>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <input type="text"
+                   name="fullname"
+                   placeholder="Full Name"
+                   required>
+
+            <input type="text"
+                   name="mobile"
+                   placeholder="Mobile Number"
+                   required>
+
+            <textarea name="address"
+                      placeholder="House No, Street, Area"
+                      required></textarea>
+
+            <input type="text"
+                   name="city"
+                   placeholder="City"
+                   required>
+
+            <input type="text"
+                   name="state"
+                   placeholder="State"
+                   required>
+
+            <input type="text"
+                   name="pincode"
+                   placeholder="Pincode"
+                   required>
+
+            <button type="submit" class="btn">
+                Place Order
+            </button>
+        </form>
+    </div>
+
+</div>
+
+{% else %}
+
+<h2 style="text-align:center; margin-top:50px;">
+    No product selected
+</h2>
+
+{% endif %}
+
+{% endblock %}

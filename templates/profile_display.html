@@ -1,0 +1,41 @@
+{% extends 'index.html' %}
+{% load static %}
+
+
+{% block title %}
+<title>Profile</title>
+
+{% endblock %}
+
+
+{% block css %}
+<link rel="stylesheet" type="text/css" href="{% static 'css/profile.css' %}" />
+{% endblock %}
+
+
+{% block nav_search%}
+
+{% endblock %}
+
+{% block nav_items %}
+
+    <h1>Profile_Details</h1>
+
+    <div class="style"> 
+         <div class="pf">
+        <h2><span>Username:</span>{{UO.username}}</h2>
+        <h2><span>Email:</span>{{UO.email}}</h2>
+
+        <a href="{% url 'app:change' %}">ResetPassword</a>
+
+         </div>
+
+         <div class="image">   
+         
+        <img src="{{PO.profile_pic.url}}" alt="">
+
+         </div>
+
+    </div>
+
+    {% endblock %}

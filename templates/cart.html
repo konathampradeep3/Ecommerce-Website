@@ -1,0 +1,117 @@
+{% extends 'index.html' %}
+{% load static %}
+
+
+{% block title %}
+<title>details</title>
+
+{% endblock %}
+
+
+{% block css %}
+<link rel="stylesheet" type="text/css" href="{% static 'css/cart.css' %}"/>
+{% endblock %}
+
+
+{% block nav_choice %}
+
+    <div class="flex items-center space-x-6">
+
+              {% for item in itemslist %}
+             <a class="choice" href="{% url 'app:Detail_view' item.pk %}">{{ item.choice }}</a>
+             {% endfor %}
+    </div>
+
+{% endblock %}
+
+
+
+ {% block nav_search %}
+
+    <form action="{% url 'app:search' %}" method="POST" class="flex items-center space-x-2">
+    {% csrf_token %}
+    <input type="search" name="search_term"class="bg-gray-700 p-2 rounded">
+    <button class="bg-red-600 p-2 rounded">Search</button>
+    </form>
+
+{% endblock %}
+ 
+{% block nav_items %}
+
+        <div class="container">
+            {% for cart in cartlist %}
+            <form action="" method="POST">
+            {% csrf_token %}
+             <div class="container1">
+                <div class="image-card">   
+                 <img src="{{cart.image.url}}" alt="">
+                </div>
+
+                <div class="container2">
+                    <h1>{{cart.name}}</h1>
+                    <p class="price">&#8377;{{cart.price}}</p>
+                    <p class="rating">⭐{{cart.rating}}</p>
+        
+
+                    <div class="d-flex align-items-center gap-2 my-3">
+
+                          <button type="button" class="change" onclick="decreaseQty(this)">-</button>
+
+                          <span class="qtyDisplay">1</span>
+
+                       <button type="button" class="change" onclick="increaseQty(this)">+</button>
+
+                   </div>
+
+                    <input type="hidden" name="quantity" id="qtyInput" value="1">
+                    
+                    <input type="hidden" name="cart_id" value="{{ cart.id }}">
+
+                    <div class="button-group">
+
+                    <button type="submit" name="action" value="remove" class="remove-btn" onclick="return confirmRemove();">Remove</button>
+
+                    <button type="submit" name="action" value="buy" class="buy-btn">Buy Now</button>
+
+                    </div>
+            </div>
+        </div>
+        </form>
+        {% endfor %}
+
+        </div>
+
+<script>
+function increaseQty(btn) {
+    let qtyDisplay = btn.parentElement.querySelector(".qtyDisplay");
+    let qtyInput = document.getElementById("qtyInput");
+
+    let value = parseInt(qtyDisplay.innerText) + 1;
+
+    qtyDisplay.innerText = value;
+    qtyInput.value = value;
+}
+
+function decreaseQty(btn) {
+    let qtyDisplay = btn.parentElement.querySelector(".qtyDisplay");
+    let qtyInput = document.getElementById("qtyInput");
+
+    let value = parseInt(qtyDisplay.innerText);
+
+    if (value > 1) {
+        value -= 1;
+        qtyDisplay.innerText = value;
+        qtyInput.value = value;
+    }
+}
+
+
+<!-- Remove the item -->
+
+function confirmRemove() {
+    return confirm("Are you sure you want to remove this product from the cart?");
+}
+
+</script>
+
+{% endblock %}

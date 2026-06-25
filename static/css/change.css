@@ -1,0 +1,55 @@
+
+
+.change{
+    border: 2px solid black;
+    width: 300px;
+    height: 380px;
+    margin: auto;
+    margin-top: 50px;
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0px 0px 10px;
+    background-color: black;
+}
+h1{
+    text-align: center;
+    color: orange;
+}
+.opw{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+.npw{
+    display: flex;
+    flex-direction: column;
+    margin-top: 20px;
+    gap: 20px;
+
+}
+label{
+    margin-left: 10px;
+    font-size: 20px;
+    color: white ;
+}
+input{
+    width: 260px;
+    margin-left: 10px;
+    height: 30px;
+    border-radius: 10px;
+}
+button{
+    width: 80px;
+    border: none;
+    background-color: orange;
+    height: 40px;
+    margin-left: 110px;
+    border-radius: 8px;
+    margin-top: 40px;
+}
+
+
+h4{
+    color: red;
+    margin-left: 10px;
+        }

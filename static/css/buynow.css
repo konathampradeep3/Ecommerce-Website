@@ -1,0 +1,125 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+.buy-container{
+    width:90%;
+    max-width:1100px;
+    margin:40px auto;
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+    gap:30px;
+    flex-wrap:wrap;
+}
+
+/* Product Card */
+.card{
+    width:350px;
+    background:#fff;
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 4px 12px rgba(0,0,0,0.15);
+}
+
+.card img{
+    width:100%;
+    height:300px;
+    object-fit:cover;
+}
+
+.details{
+    padding:20px;
+}
+
+.details h2{
+    margin-bottom:15px;
+    color:#333;
+}
+
+.price{
+    font-size:24px;
+    font-weight:bold;
+    color:green;
+    margin-bottom:10px;
+}
+
+.details p{
+    font-size:16px;
+    margin-bottom:8px;
+    color:#555;
+}
+
+/* Address Section */
+.address-box{
+    width:450px;
+    background:#fff;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.15);
+}
+
+.address-box h2{
+    text-align:center;
+    margin-bottom:20px;
+    color:#333;
+}
+
+.address-box form{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+.address-box input,
+.address-box textarea{
+    width:100%;
+    padding:5px;
+    border:1px solid #ccc;
+    border-radius:5px;
+    font-size:16px;
+    outline:none;
+}
+
+.address-box input:focus,
+.address-box textarea:focus{
+    border-color:#2874f0;
+}
+
+.address-box textarea{
+    resize:none;
+    height:100px;
+}
+
+/* Button */
+.btn{
+    background:#2874f0;
+    color:white;
+    border:none;
+    padding:12px;
+    border-radius:5px;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.btn:hover{
+    background:#0d5bd7;
+}
+
+/* Mobile Responsive */
+@media(max-width:768px){
+
+    .buy-container{
+        flex-direction:column;
+        align-items:center;
+    }
+
+    .card,
+    .address-box{
+        width:95%;
+    }
+}

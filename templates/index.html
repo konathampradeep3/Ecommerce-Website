@@ -1,0 +1,100 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% block title %}
+    <title>Flipkart Clone</title>
+    {% endblock %}
+
+    <link href="{% static 'fontawesomefree/css/all.min.css' %}" rel="stylesheet" type="text/css">
+
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" type="text/css" href="{% static 'css/index.css' %}" />
+
+    {% block css %}
+    
+    {% endblock %}
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+   
+</head>
+
+
+
+<body class="text-white" style="background-color:rgb(241, 233, 233);">
+    <header class="p-5 flex justify-between items-center" id="index-main">
+        <h1>Flipkart</h1>
+        
+        
+        <nav class="flex items-center w-full justify-between px-6">
+            <div class="flex items-center space-x-6">
+             <a href="{% url 'app:index' %}"><i class="fa-solid fa-house"></i> Home</a>
+            </div>
+
+            {% block nav_choice %}
+            
+           <div class="flex items-center space-x-6">
+              {% for item in itemslist %}
+              <a class="item" href="{{item.choice }}">
+              {{ item.choice }}
+              </a>
+             {% endfor %}
+            </div>
+
+            {% endblock %}
+
+            <div class="flex items-center space-x-6">
+            <a href="{% url 'app:cartlist' %}"><i class="fa-solid fa-list"></i> My Cart</a>
+        </nav>  
+        
+            {% block nav_search %}
+
+             <form action="{% url 'app:search' %}" method="POST" class="flex items-center space-x-2">
+            {% csrf_token %}
+             <input type="search" name="search_term" placeholder="Search category..." class="bg-gray-700 p-2 rounded">
+            <button type="submit" class="bg-red-600 p-2 rounded"> Search</button>
+            </form>
+
+            {% endblock %} 
+
+            <div>
+                <a href="{% url 'app:profile' %}">Welcome, {{user.username}}</a><br>
+                <a href="{% url 'app:logout_user' %}">Logout</a>
+            </div>
+            </div>
+            
+       
+        </header>
+
+
+        {% block nav_items %}
+
+        <div class="card-container">
+        {% for items in itemslist %}
+        <a href="{{items.pk}}" class="card">
+            <img src="{{ items.image.url }}" alt="">
+            <div class="card-body">
+            <h4>{{ items.choice }}</h4>
+        </div>
+        </a>
+
+        {% endfor %}
+
+        {% endblock %}
+
+
+        <div>
+        
+    </body>
+     
+</html>
+
+
+ 
+
+        

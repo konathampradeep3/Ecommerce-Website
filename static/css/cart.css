@@ -1,0 +1,167 @@
+/* Main Container */
+.container {
+    width: 90%;
+    max-width: 700px;
+    margin: 30px auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Cart Item Card */
+.container1 {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    height: 400px;
+    box-shadow: 0 2px 3px rgba(0,0,0,0.3);
+}
+
+/* Product Image */
+.image-card img {
+    width: 250px;
+    height: 350px;
+    object-fit: contain;
+    border-radius: 10px;
+    background: white;
+    padding: 10px;
+}
+
+/* Product Details */
+.container2 {
+    flex: 1;
+    color: white;
+}
+
+.container2 h1 {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.price {
+    font-size: 22px;
+    color: #00e676;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.rating {
+    color: gold;
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+/* Quantity Section */
+.d-flex {
+    display: flex;
+    align-items: center;
+}
+
+.gap-2 {
+    gap: 12px;
+}
+
+.change {
+    width: 40px;
+    height: 40px;
+    border: none;
+    background: #2874f0;
+    color: white;
+    font-size: 22px;
+    font-weight: bold;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.change:hover {
+    background: #0b57d0;
+}
+
+/* Quantity Display */
+#qtyDisplay {
+    min-width: 50px;
+    text-align: center;
+    background: white;
+    color: black;
+    padding: 8px 15px;
+    border-radius: 6px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .container1 {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .image-card img {
+        width: 150px;
+        height: 150px;
+    }
+
+    .d-flex {
+        justify-content: center;
+    }
+}
+
+
+.quantity-section{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-top:15px;
+}
+
+.qtyDisplay{
+    min-width:40px;
+    text-align:center;
+    font-size:18px;
+    font-weight:bold;
+    background:white;
+    color:black;
+    padding:6px 12px;
+    border-radius:5px;
+}
+
+.change{
+    width:40px;
+    height:40px;
+    border:none;
+    border-radius:50%;
+    background:#2874f0;
+    color:white;
+    font-size:22px;
+    cursor:pointer;
+}
+
+.button-group{
+    display:flex;
+    gap:15px;
+    margin-top:20px;
+}
+
+.remove-btn{
+    padding:10px 20px;
+    border:none;
+    border-radius:5px;
+    background:#ff3f6c;
+    color:white;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.buy-btn{
+    padding:10px 20px;
+    border:none;
+    border-radius:5px;
+    background:#fb641b;
+    color:white;
+    cursor:pointer;
+    font-weight:bold;
+}

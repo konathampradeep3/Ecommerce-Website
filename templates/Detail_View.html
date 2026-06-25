@@ -1,0 +1,69 @@
+{% extends 'index.html' %}
+{% load static %}
+
+
+{% block title %}
+<title>details</title>
+
+{% endblock %}
+
+
+{% block css %}
+<link rel="stylesheet" type="text/css" href="{% static 'css/detail1.css' %}" />
+{% endblock %}
+
+
+{% block nav_choice %}
+
+    <div class="flex items-center space-x-6">
+
+              {% for item in itemslist %}
+             <a class="choice" href="{% url 'app:Detail_view' item.pk %}">{{ item.choice }}</a>
+             {% endfor %}
+    </div>
+
+{% endblock %}
+
+
+
+ {% block nav_search %}
+
+    <form action="{% url 'app:search' %}" method="POST" class="flex items-center space-x-2">
+    {% csrf_token %}
+    <input type="search" name="search_term" class="bg-gray-700 p-2 rounded">
+    <button class="bg-red-600 p-2 rounded">Search</button>
+    </form>
+
+ {% endblock %} 
+
+
+
+{% block nav_items %}
+
+        <div class="product-container">
+            {% for prod in sitem.products.all %}
+               <a href="{{prod.pk}}"  class="product-card">
+                <img src="{{prod.image.url}}" alt="">
+                <div class="product-info">
+                    <h1>{{prod.name}}</h1>
+                    <p class="price">&#8377;{{prod.price}}</p>
+                    <p class="rating">⭐{{prod.rating}}</p>
+                </div>
+               </a>
+            {% endfor %}
+
+        </div>
+
+    {% endblock %}
+
+
+
+
+
+
+
+
+
+
+
+    
